@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modbus Data Reader</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h2>Welcome, {{ user |safe}}</h2>
+
+    <a href="/logout">Logout</a>
+    <hr>
+    <h3>Read Modbus Parameters</h3>
+    <p>Trang đọc data modbus</p>
+    <h1>Modbus Data Reader</h1>
+    <label for="device">Select Device:</label>
+    <select id="device">
+        <option value="PM1200">PM1200</option>
+        <option value="MFM384-C">MFM384-C</option>
+    </select>
+    <button id="read-data">Read Data</button>
+    <h2>Results:</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Parameter</th>
+                <th>Value</th>
+                <th>Unit</th>
+            </tr>
+        </thead>
+        <tbody id="data-results">
+            <!-- Results will be populated here -->
+        </tbody>
+    </table>
+
+    <script>
+        $('#read-data').on('click', function () {
+            const device = $('#device').val();
+            $.ajax({
+                url: '/read-all-data',
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ device: device }),
+                success: function (response) {
+                    const unitMap = {
+                        'A1': 'A', 'A2': 'A', 'A3': 'A',
+                        'VLL': 'V', 'VLN': 'V', 'V12': 'V',
+                        'V23': 'V', 'V31': 'V',
+                        'PF1': '', 'PF2': '', 'PF3': '',
+                        'Frequency': 'Hz'
+                    };
+
+                    $('#data-results').empty();
+                    for (const [param, value] of Object.entries(response)) {
+                        const unit = unitMap[param] || '';
+                        $('#data-results').append(`<tr><td>${param}</td><td>${value}</td><td>${unit}</td></tr>`);
+                    }
+                },
+                error: function (error) {
+                    console.error('Error:', error);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

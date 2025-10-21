@@ -1,0 +1,168 @@
+<!-- templates/index123m.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modbus & PLC Web Interface</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1, h2, h3 {
+            color: #333;
+        }
+        table {
+            border-collapse: collapse;
+            width: 60%;
+            margin-bottom: 20px;
+        }
+        table, th, td {
+            border: 1px solid #666;
+        }
+        th, td {
+            padding: 8px 12px;
+            text-align: left;
+        }
+        button {
+            padding: 8px 16px;
+            margin-right: 10px;
+            border: none;
+            background-color: #2E86C1;
+            color: white;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #1B4F72;
+        }
+        .section {
+            margin-top: 30px;
+        }
+        .status {
+            margin-top: 10px;
+            font-weight: bold;
+            color: green;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h2>Welcome, {{ user | safe }}</h2>
+    <a href="/logout">Logout</a>
+    <hr>
+
+    <h1>L?p h?c CEComtech - L?p b?o m?t m?ng OT</h1>
+
+    <!-- Ph?n 1: Ð?c Thông s? Modbus -->
+    <div class="section">
+        <h3>1. Read Modbus Parameters</h3>
+        <label for="device">Select Device:</label>
+        <select id="device">
+            <option value="PM1200">PM1200</option>
+            <option value="MFM384-C">MFM384-C</option>
+            <option value="M4M30">M4M30</option>
+        </select>
+        <button id="read-data">Read Data</button>
+        <h4>Results:</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Value</th>
+                    <th>Unit</th>
+                </tr>
+            </thead>
+            <tbody id="data-results">
+                <!-- K?t qu? s? hi?n th? t?i dây -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Ph?n 2: Ði?u Khi?n PLC -->
+    <div class="section">
+        <h3>2. PLC Control (Snap7)</h3>
+        <p>? dây ví d? ch? di?u khi?n DO1 trên PLC (bit 0).</p>
+        <button id="btn-plc-on">B?t DO1</button>
+        <button id="btn-plc-off">T?t DO1</button>
+        <div id="plc-status" class="status"></div>
+    </div>
+
+    <script>
+        // ======= AJAX cho d?c Modbus ==========
+        $('#read-data').on('click', function () {
+            const device = $('#device').val();
+            let url = "/read-all-data";
+
+            $.ajax({
+                url: url,
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ device: device }),
+                success: function (response) {
+                    const unitMap = {
+                        'A1': 'A', 'A2': 'A', 'A3': 'A',
+                        'VLL': 'V', 'VLN': 'V', 'V12': 'V',
+                        'V23': 'V', 'V31': 'V',
+                        'PF1': '', 'PF2': '', 'PF3': '',
+                        'Frequency': 'Hz'
+                    };
+                    $('#data-results').empty();
+                    for (const [param, value] of Object.entries(response)) {
+                        // n?u param = "XSS" thì hi?n th? bình thu?ng
+                        const unit = unitMap[param] || '';
+                        $('#data-results').append(
+                            `<tr>
+                                <td>${param}</td>
+                                <td>${value}</td>
+                                <td>${unit}</td>
+                            </tr>`
+                        );
+                    }
+                },
+                error: function (error) {
+                    console.error('L?i khi d?c Modbus:', error);
+                    alert("Ð?c Modbus th?t b?i. Ki?m tra k?t n?i và tham s?.");
+                }
+            });
+        });
+
+        // ======= AJAX cho di?u khi?n PLC ==========
+        function handlePLC(action) {
+            $('#plc-status').removeClass('error').text('Ðang th?c hi?n...');
+            $.ajax({
+                url: '/control-plc',
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ action: action }),
+                success: function (resp) {
+                    if (resp.success) {
+                        $('#plc-status').removeClass('error').text(resp.message);
+                    } else {
+                        $('#plc-status').addClass('error').text("Th?t b?i: " + resp.message);
+                    }
+                },
+                error: function (jqXHR) {
+                    let msg = "L?i khi g?i API di?u khi?n PLC";
+                    if (jqXHR.responseJSON && jqXHR.responseJSON.message) {
+                        msg += ": " + jqXHR.responseJSON.message;
+                    }
+                    $('#plc-status').addClass('error').text(msg);
+                }
+            });
+        }
+
+        $('#btn-plc-on').on('click', function () {
+            handlePLC('on');
+        });
+
+        $('#btn-plc-off').on('click', function () {
+            handlePLC('off');
+        });
+    </script>
+</body>
+</html>

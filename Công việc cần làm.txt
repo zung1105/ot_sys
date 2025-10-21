@@ -1,0 +1,4 @@
+Công việc cần làm:
+gỡ cài dat python phiên bản hiện tại trên máy that (3.8.x)
+=> cài dat python phiên bản 3.11.2 như trên pirasberry
+=> cài dat python_snap7 bản 2.0.2 như trên pirasberry

